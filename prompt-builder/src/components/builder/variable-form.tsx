@@ -33,26 +33,16 @@ function Field({ variable, value, invalid, onChange }: FieldProps) {
 
   if (variable.type === 'boolean') {
     return (
-      <div className="flex items-start gap-3">
-        <Checkbox
-          {...common}
-          className="mt-0.5 max-sm:mt-3.5 pointer-coarse:mt-3.5"
-          checked={value === true}
-          onChange={(e) => onChange(e.target.checked)}
-        />
-        <div className="grid gap-1">
-          <Label
-            htmlFor={id}
-            className="max-sm:flex max-sm:min-h-11 max-sm:items-center pointer-coarse:flex pointer-coarse:min-h-11 pointer-coarse:items-center"
-          >
-            {variable.label}
-          </Label>
-          {variable.description && (
-            <p id={helpId} className="text-muted-foreground text-xs">
-              {variable.description}
-            </p>
-          )}
-        </div>
+      <div className="grid gap-1">
+        <Label className="flex items-center gap-3 max-sm:min-h-11 pointer-coarse:min-h-11">
+          <Checkbox {...common} checked={value === true} onChange={(e) => onChange(e.target.checked)} />
+          {variable.label}
+        </Label>
+        {variable.description && (
+          <p id={helpId} className="text-muted-foreground text-xs">
+            {variable.description}
+          </p>
+        )}
       </div>
     );
   }
@@ -91,7 +81,7 @@ function Field({ variable, value, invalid, onChange }: FieldProps) {
       const n = typeof value === 'number' ? value : undefined;
       const bounded = variable.min !== undefined && variable.max !== undefined;
       control = (
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 max-sm:gap-6 pointer-coarse:gap-6">
           {bounded && (
             <Slider
               aria-label={variable.label}
@@ -132,12 +122,7 @@ function Field({ variable, value, invalid, onChange }: FieldProps) {
   return (
     <div className="grid gap-2">
       <div className="flex items-center gap-2">
-        <Label
-          htmlFor={id}
-          className="max-sm:flex max-sm:min-h-11 max-sm:items-center pointer-coarse:flex pointer-coarse:min-h-11 pointer-coarse:items-center"
-        >
-          {variable.label}
-        </Label>
+        <Label htmlFor={id}>{variable.label}</Label>
         {variable.required && <span className="text-muted-foreground text-xs">Required</span>}
         {variable.inferred && (
           <Badge variant="outline" title="Found in the template but not declared. Configure it under Template.">

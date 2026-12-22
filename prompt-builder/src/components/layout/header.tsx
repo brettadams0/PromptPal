@@ -21,7 +21,7 @@ export function Header() {
       <div className="carbonless-page app-navigation">
         <Link
           href="/"
-          className="focus-visible:ring-ring flex items-center gap-2 rounded-md font-semibold focus-visible:ring-2 focus-visible:outline-none"
+          className="focus-visible:ring-ring flex items-center justify-center gap-2 rounded-md font-semibold focus-visible:ring-2 focus-visible:outline-none max-sm:min-w-11 pointer-coarse:min-w-11"
         >
           <Logo className="size-7" />
           <span className="sr-only sm:not-sr-only">{SITE.name}</span>

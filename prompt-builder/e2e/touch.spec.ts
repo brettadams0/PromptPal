@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { TEMPLATES } from '../src/lib/templates';
 
 const MIN = 43.5;
 
@@ -80,21 +81,100 @@ const SAVED = JSON.stringify([
 for (const width of [390, 320]) {
   test.describe(`touch targets at ${width}`, () => {
     test.use({ viewport: { width, height: 800 }, hasTouch: true, isMobile: true });
+    test.setTimeout(90_000);
 
-    test('builder, both tabs', async ({ page }) => {
-      await page.goto('/builder?template=code-review');
-      await expect(page.getByRole('button', { name: 'Save prompt' })).toBeVisible();
-      expect(await undersized(page)).toEqual([]);
-      await page.getByRole('tab', { name: 'Template' }).click();
-      expect(await undersized(page)).toEqual([]);
-      await page.getByRole('tab', { name: 'Export' }).click();
-      expect(await undersized(page)).toEqual([]);
-    });
+    for (const { id } of TEMPLATES) {
+      test(`builder ${id}: every control, both tabs`, async ({ page }) => {
+        await page.goto(`/builder?template=${id}`);
+        await expect(page.getByRole('button', { name: 'Save prompt' })).toBeVisible();
+        expect(await undersized(page)).toEqual([]);
+        await page.getByRole('tab', { name: 'Template' }).click();
+        expect(await undersized(page)).toEqual([]);
+        await page.getByRole('tab', { name: 'Export' }).click();
+        expect(await undersized(page)).toEqual([]);
+      });
 
-    test('builder with a checkbox field', async ({ page }) => {
+      test(`builder ${id}: checkbox rows, sliders, dropdowns and label spacing`, async ({ page }) => {
+        await page.goto(`/builder?template=${id}`);
+        await expect(page.getByRole('button', { name: 'Save prompt' })).toBeVisible();
+
+        // Tapping the top or bottom edge of a checkbox row toggles it.
+        const boxes = page.locator('main input[type=checkbox]:visible');
+        for (let n = 0; n < (await boxes.count()); n++) {
+          const box = boxes.nth(n);
+          await box.scrollIntoViewIfNeeded();
+          const row = await box.locator('xpath=ancestor::label[1]').boundingBox();
+          expect(row!.height).toBeGreaterThanOrEqual(43.5);
+          for (const y of [row!.y + 3, row!.y + row!.height - 3]) {
+            const before = await box.isChecked();
+            await page.touchscreen.tap(row!.x + 8, y);
+            expect(await box.isChecked()).toBe(!before);
+          }
+        }
+
+        // A slider thumb answers touches 20 px from its centre in every direction.
+        const thumbs = page.locator('[role=slider]:visible');
+        for (let n = 0; n < (await thumbs.count()); n++) {
+          await thumbs.nth(n).evaluate((el) => el.scrollIntoView({ block: 'center' }));
+          const hit = await thumbs.nth(n).evaluate((el) => {
+            const r = el.getBoundingClientRect();
+            const offsets: [number, number][] = [
+              [-20, -20],
+              [20, -20],
+              [-20, 20],
+              [20, 20],
+            ];
+            return offsets.every(([dx, dy]) =>
+              el.contains(document.elementFromPoint(r.x + r.width / 2 + dx, r.y + r.height / 2 + dy)),
+            );
+          });
+          expect(hit).toBe(true);
+        }
+
+        // Dropdown options are 44 px high.
+        const selects = page.locator('main [role=combobox]:visible');
+        for (let n = 0; n < (await selects.count()); n++) {
+          await selects.nth(n).click();
+          const options = page.getByRole('option');
+          for (let k = 0; k < (await options.count()); k++) {
+            expect((await options.nth(k).boundingBox())!.height).toBeGreaterThanOrEqual(43.5);
+          }
+          await page.keyboard.press('Escape');
+        }
+
+        // An ordinary label sits closer to its own field than to the control before it.
+        const spacing = await page.evaluate(() => {
+          const bad: string[] = [];
+          const fields = [...document.querySelectorAll('main [id^=field-]')].filter(
+            (el) => !el.id.endsWith('-help') && el.closest('[role=tabpanel]:not([hidden])'),
+          );
+          fields.forEach((field, i) => {
+            const label = document.querySelector(`label[for="${field.id}"]`);
+            if (!label) return;
+            const l = label.getBoundingClientRect();
+            const f = field.getBoundingClientRect();
+            const own = f.top - l.bottom;
+            const prev = i > 0 ? fields[i - 1]!.getBoundingClientRect() : null;
+            const before = prev ? l.top - prev.bottom : Infinity;
+            if (own > 12 || own >= before) bad.push(`${label.textContent}: own ${own}, before ${before}`);
+          });
+          return bad;
+        });
+        expect(spacing).toEqual([]);
+      });
+    }
+
+    test('theme menu and the spine links menu', async ({ page }) => {
       await page.goto('/builder?template=code-review');
-      await expect(page.getByLabel('Include style feedback')).toBeVisible();
-      expect(await undersized(page)).toEqual([]);
+      await page.getByRole('button', { name: 'Change theme' }).click();
+      for (const item of await page.getByRole('menuitemradio').all()) {
+        expect((await item.boundingBox())!.height).toBeGreaterThanOrEqual(43.5);
+      }
+      await page.keyboard.press('Escape');
+      await page.locator('.ba-more summary').click();
+      for (const link of await page.locator('.ba-more a').all()) {
+        expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(43.5);
+      }
     });
 
     test('library saved and empty', async ({ page }) => {
