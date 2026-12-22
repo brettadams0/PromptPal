@@ -1,7 +1,14 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const PAGES = ['/', '/builder?template=code-review', '/templates', '/library'];
+const PAGES = [
+  '/',
+  '/builder?template=code-review',
+  '/builder?template=brainstorm',
+  '/builder?template=professional-email',
+  '/templates',
+  '/library',
+];
 
 for (const colorScheme of ['light', 'dark'] as const) {
   test.describe(`${colorScheme} theme`, () => {
