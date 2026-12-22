@@ -19,11 +19,36 @@ function schema(page: Page, app: boolean) {
         image: `${SITE.url}/opengraph-image`,
         author: PERSON,
       }
-    : { ...common, '@type': 'WebPage', '@id': `${canonical}#page`, name: page.name };
+    : {
+        ...common,
+        '@type': 'WebPage',
+        '@id': `${canonical}#page`,
+        name: page.name,
+        isPartOf: { '@id': `${SITE.url}/#website` },
+      };
 }
 
+const WEBSITE = () => ({
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE.url}/#website`,
+  url: `${SITE.url}/`,
+  name: SITE.name,
+  author: PERSON,
+});
+
 /** Static, user-input-free structured data; `<` is escaped so the payload can't close the script tag. */
-export function JsonLd({ page, app = false }: { page: Page; app?: boolean }) {
-  const json = JSON.stringify(schema(page, app)).replace(/</g, '\u003c');
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json }} />;
+export function JsonLd({ page, app = false, site = false }: { page: Page; app?: boolean; site?: boolean }) {
+  const nodes = site ? [WEBSITE(), schema(page, app)] : [schema(page, app)];
+  return (
+    <>
+      {nodes.map((node) => (
+        <script
+          key={String(node['@type'])}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(node).replace(/</g, '\u003c') }}
+        />
+      ))}
+    </>
+  );
 }

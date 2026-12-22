@@ -7,7 +7,7 @@ import { TEMPLATES } from '@/lib/templates';
 export default function HomePage() {
   return (
     <div className="carbonless-page">
-      <JsonLd page={{ path: '/', name: SITE.name, description: SITE.description }} />
+      <JsonLd page={{ path: '/', name: SITE.name, description: SITE.description }} site />
       <h1>Build a reusable prompt.</h1>
       <p className="carbonless-intro">Fill in the fields. See the prompt and its API call update as you type.</p>
       <Triplicate />

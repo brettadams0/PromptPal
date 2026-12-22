@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 const ORIGIN = 'https://prompt-pal-gules.vercel.app';
 const ROUTES = [
-  { path: '/', canonical: `${ORIGIN}/`, robots: null, type: 'WebPage' },
+  { path: '/', canonical: `${ORIGIN}/`, robots: null, type: 'WebPage', extra: ['WebSite'] },
   { path: '/builder', canonical: `${ORIGIN}/builder`, robots: null, type: 'WebApplication' },
   {
     path: '/builder?template=professional-email',
@@ -14,7 +14,7 @@ const ROUTES = [
   { path: '/library', canonical: `${ORIGIN}/library`, robots: 'noindex, nofollow', type: null },
 ];
 
-for (const { path, canonical, robots, type } of ROUTES) {
+for (const { path, canonical, robots, type, extra = [] } of ROUTES) {
   test(`head tags for ${path}`, async ({ page }) => {
     await page.goto(path);
     const canon = await page.locator('link[rel=canonical]').getAttribute('href');
@@ -30,7 +30,9 @@ for (const { path, canonical, robots, type } of ROUTES) {
       /^https:\/\/.*\/opengraph-image/,
     );
     const nodes = await page.locator('script[type="application/ld+json"]').allTextContents();
-    expect(nodes.map((n) => JSON.parse(n)['@type'])).toEqual(type ? [type] : []);
+    const parsed = nodes.map((n) => JSON.parse(n));
+    if (type === 'WebPage') expect(parsed.at(-1).isPartOf).toEqual({ '@id': `${ORIGIN}/#website` });
+    expect(parsed.map((n) => n['@type'])).toEqual(type ? [...extra, type] : []);
   });
 }
 
