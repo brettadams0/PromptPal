@@ -89,7 +89,7 @@ export function SavedList() {
           <p className="text-muted-foreground mt-1 text-sm">
             Save a prompt from the builder and it shows up here. It stays in this browser only.
           </p>
-          <Button asChild className="mt-4">
+          <Button asChild className="mt-4 min-h-11">
             <Link href="/templates">Pick a template</Link>
           </Button>
         </div>

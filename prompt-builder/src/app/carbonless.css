@@ -54,6 +54,11 @@
   font-weight: 700;
 }
 
+main h1 {
+  font-family: var(--ba-display);
+  font-weight: 700;
+}
+
 .carbonless-page h1 {
   margin-top: 3rem;
   font-size: 3rem;
@@ -337,10 +342,6 @@ details[open] > .sheet-heading {
 }
 
 @media (max-width: 359px) {
-  .carbonless-page {
-    width: calc(100% - 1.5rem);
-  }
-
   .app-navigation {
     gap: 0.25rem;
   }

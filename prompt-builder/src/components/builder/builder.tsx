@@ -162,7 +162,7 @@ export function Builder() {
             id="prompt-name"
             value={doc.name}
             onChange={(e) => dispatch({ type: 'rename', name: e.target.value })}
-            className="focus-visible:ring-ring w-full truncate rounded-md bg-transparent text-2xl font-semibold tracking-tight outline-none focus-visible:ring-2"
+            className="focus-visible:ring-ring w-full truncate bg-transparent text-2xl font-semibold tracking-tight outline-none focus-visible:ring-2 max-sm:min-h-11 pointer-coarse:min-h-11"
           />
           <div className="text-muted-foreground mt-1 flex flex-wrap items-center gap-2 text-sm">
             <Badge>{CATEGORY_META[doc.category].label}</Badge>
@@ -197,7 +197,13 @@ export function Builder() {
             <Link2 aria-hidden />{' '}
             {linkState === 'copied' ? 'Link copied' : linkState === 'failed' ? 'Copy failed' : 'Share link'}
           </Button>
-          <Button size="sm" onClick={onSave} disabled={state.savedId !== null && !dirty} title="Save (Ctrl/⌘ S)">
+          <Button
+            size="sm"
+            className="min-h-11"
+            onClick={onSave}
+            disabled={state.savedId !== null && !dirty}
+            title="Save (Ctrl/⌘ S)"
+          >
             {state.savedId !== null && !dirty ? <BookmarkCheck aria-hidden /> : <BookmarkPlus aria-hidden />}
             {state.savedId !== null && !dirty ? 'Saved' : 'Save prompt'}
           </Button>

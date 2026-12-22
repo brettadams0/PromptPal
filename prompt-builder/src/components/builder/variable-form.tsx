@@ -36,12 +36,17 @@ function Field({ variable, value, invalid, onChange }: FieldProps) {
       <div className="flex items-start gap-3">
         <Checkbox
           {...common}
-          className="mt-0.5"
+          className="mt-0.5 max-sm:mt-3.5 pointer-coarse:mt-3.5"
           checked={value === true}
           onChange={(e) => onChange(e.target.checked)}
         />
         <div className="grid gap-1">
-          <Label htmlFor={id}>{variable.label}</Label>
+          <Label
+            htmlFor={id}
+            className="max-sm:flex max-sm:min-h-11 max-sm:items-center pointer-coarse:flex pointer-coarse:min-h-11 pointer-coarse:items-center"
+          >
+            {variable.label}
+          </Label>
           {variable.description && (
             <p id={helpId} className="text-muted-foreground text-xs">
               {variable.description}
@@ -127,7 +132,12 @@ function Field({ variable, value, invalid, onChange }: FieldProps) {
   return (
     <div className="grid gap-2">
       <div className="flex items-center gap-2">
-        <Label htmlFor={id}>{variable.label}</Label>
+        <Label
+          htmlFor={id}
+          className="max-sm:flex max-sm:min-h-11 max-sm:items-center pointer-coarse:flex pointer-coarse:min-h-11 pointer-coarse:items-center"
+        >
+          {variable.label}
+        </Label>
         {variable.required && <span className="text-muted-foreground text-xs">Required</span>}
         {variable.inferred && (
           <Badge variant="outline" title="Found in the template but not declared. Configure it under Template.">

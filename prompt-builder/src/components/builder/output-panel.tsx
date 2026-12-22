@@ -115,7 +115,7 @@ function Diagnostics({ diagnostics, onSelect }: { diagnostics: Diagnostic[]; onS
               <button
                 type="button"
                 onClick={() => onSelect(d)}
-                className="hover:bg-accent focus-visible:ring-ring flex w-full items-start gap-2 rounded-md px-2 py-1.5 text-left text-sm focus-visible:ring-2 focus-visible:outline-none"
+                className="hover:bg-accent focus-visible:ring-ring flex w-full items-start gap-2 px-2 py-1.5 text-left text-sm focus-visible:ring-2 focus-visible:outline-none max-sm:min-h-11 pointer-coarse:min-h-11"
               >
                 {body}
               </button>
@@ -155,7 +155,7 @@ function Export({ compiled }: { compiled: CompiledPrompt }) {
               aria-pressed={format === f}
               onClick={() => setFormat(f)}
               className={cn(
-                'focus-visible:ring-ring rounded-md border px-2.5 py-1 text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none',
+                'focus-visible:ring-ring border px-2.5 py-1 text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none max-sm:min-h-11 pointer-coarse:min-h-11',
                 format === f
                   ? 'border-primary bg-value text-value-foreground'
                   : 'text-muted-foreground hover:text-foreground',
@@ -219,6 +219,7 @@ export function OutputPanel({ compiled, onSelectDiagnostic }: OutputPanelProps) 
           <CopyButton
             text={[compiled.system.text, compiled.prompt.text].filter(Boolean).join('\n\n')}
             label="Copy prompt"
+            className="min-h-11"
           />
         </div>
         <TabsContent value="preview">
