@@ -179,7 +179,7 @@ function Export({ compiled }: { compiled: CompiledPrompt }) {
             </SelectContent>
           </Select>
         )}
-        <CopyButton text={output} className="ml-auto" />
+        <CopyButton text={output} label={API_FORMATS.has(format) ? 'Copy API call' : 'Copy'} className="ml-auto" />
       </div>
       <pre
         className="bg-code max-h-[28rem] overflow-auto rounded-md border p-3 font-mono text-xs leading-relaxed"

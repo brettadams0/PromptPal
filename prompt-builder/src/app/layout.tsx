@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: { default: `${SITE.name} — typed, linted prompt templates`, template: `%s · ${SITE.name}` },
   description: SITE.description,
+  alternates: { canonical: '/' },
   applicationName: SITE.name,
   authors: [{ name: SITE.author, url: SITE.authorUrl }],
   openGraph: { type: 'website', siteName: SITE.name, url: '/', title: SITE.name, description: SITE.description },
@@ -38,7 +39,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="flex min-h-dvh flex-col font-sans" data-ba-world="promptpal">
         <ThemeProvider>
-          <a className="ba-skip" href="#main">Skip to content</a>
+          <a className="ba-skip" href="#main">
+            Skip to content
+          </a>
           <nav className="ba-bar" aria-label="Brett Adams">
             <a className="ba-home" href="https://brettadams.ca/#promptpal">
               <span aria-hidden="true">←</span> Brett Adams
@@ -49,7 +52,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
             <details className="ba-more">
               <summary>Links</summary>
-              <div><a href={SITE.repo}>Source</a></div>
+              <div>
+                <a href={SITE.repo}>Source</a>
+              </div>
             </details>
           </nav>
           <Header />

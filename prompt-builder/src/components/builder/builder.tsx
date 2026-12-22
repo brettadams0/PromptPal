@@ -199,7 +199,7 @@ export function Builder() {
           </Button>
           <Button size="sm" onClick={onSave} disabled={state.savedId !== null && !dirty} title="Save (Ctrl/⌘ S)">
             {state.savedId !== null && !dirty ? <BookmarkCheck aria-hidden /> : <BookmarkPlus aria-hidden />}
-            {state.savedId !== null && !dirty ? 'Saved' : 'Save'}
+            {state.savedId !== null && !dirty ? 'Saved' : 'Save prompt'}
           </Button>
         </div>
       </div>

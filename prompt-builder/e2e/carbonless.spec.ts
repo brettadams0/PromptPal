@@ -22,9 +22,9 @@ test('both sheets match the compiler as fields change', async ({ page }) => {
     await page.getByLabel('Focus (optional)').fill(values.focus);
     const { prompt, system } = compile({ ...DEMO, values });
     await expect.poll(() => output.textContent()).toBe(prompt.text);
-    await expect.poll(() => api.textContent()).toBe(
-      exportPrompt('json', { system: system.text, prompt: prompt.text, model: DEFAULT_MODEL }),
-    );
+    await expect
+      .poll(() => api.textContent())
+      .toBe(exportPrompt('json', { system: system.text, prompt: prompt.text, model: DEFAULT_MODEL }));
     if (values.focus === '') await expect(output).not.toContainText('Prioritise');
   }
 });

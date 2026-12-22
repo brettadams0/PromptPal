@@ -101,6 +101,7 @@ export function TemplateBrowser({ templates }: { templates: PromptTemplate[] }) 
                   <p className="text-muted-foreground mt-4 text-xs">
                     {t.variables.length} fields{required > 0 && ` · ${required} required`}
                   </p>
+                  <span className="mt-3 text-sm font-medium underline underline-offset-4">Use this template</span>
                 </Link>
               </li>
             );

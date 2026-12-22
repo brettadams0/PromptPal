@@ -24,17 +24,55 @@ export default function OpengraphImage() {
   ];
 
   return new ImageResponse(
-    <div style={{ display: 'flex', flexDirection: 'column', width: '100%', height: '100%', padding: 64, background: '#D3E4F1', color: '#14263A' }}>
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        width: '100%',
+        height: '100%',
+        padding: 64,
+        background: '#D3E4F1',
+        color: '#14263A',
+      }}
+    >
       <div style={{ display: 'flex', fontSize: 64, fontWeight: 700, marginBottom: 28 }}>PromptPal</div>
       <div style={{ display: 'flex', alignItems: 'stretch' }}>
         {sheets.map(({ title, background, lines }, index) => (
           <div
             key={title}
-            style={{ display: 'flex', flexDirection: 'column', width: 364, marginLeft: index ? -10 : 0, marginTop: index * 24, padding: 24, border: '1px solid #66798D', background }}
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              width: 364,
+              marginLeft: index ? -10 : 0,
+              marginTop: index * 24,
+              padding: 24,
+              border: '1px solid #66798D',
+              background,
+            }}
           >
-            <div style={{ display: 'flex', fontSize: 18, fontWeight: 700, paddingBottom: 12, borderBottom: '1px solid #66798D' }}>{title}</div>
+            <div
+              style={{
+                display: 'flex',
+                fontSize: 18,
+                fontWeight: 700,
+                paddingBottom: 12,
+                borderBottom: '1px solid #66798D',
+              }}
+            >
+              {title}
+            </div>
             {lines.map((line) => (
-              <div key={line} style={{ display: 'flex', whiteSpace: 'pre-wrap', overflowWrap: 'break-word', fontSize: 18, marginTop: 14 }}>
+              <div
+                key={line}
+                style={{
+                  display: 'flex',
+                  whiteSpace: 'pre-wrap',
+                  overflowWrap: 'break-word',
+                  fontSize: 18,
+                  marginTop: 14,
+                }}
+              >
                 {line}
               </div>
             ))}
