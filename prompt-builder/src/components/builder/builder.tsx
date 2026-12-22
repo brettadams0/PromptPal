@@ -219,7 +219,7 @@ export function Builder() {
             {example && (
               <div className="bg-muted/50 mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border px-3 py-2 text-sm">
                 <span className="text-muted-foreground">
-                  Fill in the fields and the prompt on the right updates as you type.
+                  Fill in the fields and the prompt updates as you type.
                 </span>
                 <Button variant="outline" size="sm" onClick={() => dispatch({ type: 'fill-example', values: example })}>
                   <Sparkles aria-hidden /> Try an example

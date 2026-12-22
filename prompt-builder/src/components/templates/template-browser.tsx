@@ -1,9 +1,8 @@
 'use client';
 
-import { ArrowRight, Search } from 'lucide-react';
+import { Search } from 'lucide-react';
 import Link from 'next/link';
 import { useDeferredValue, useMemo, useState } from 'react';
-import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { CATEGORIES, type Category, type PromptTemplate } from '@/lib/schema';
 import { CATEGORY_META } from '@/lib/templates';
@@ -42,7 +41,7 @@ export function TemplateBrowser({ templates }: { templates: PromptTemplate[] }) 
             type="search"
             aria-label="Search templates"
             placeholder="Search templates"
-            className="pl-9"
+            className="min-h-11 pl-9"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
@@ -55,7 +54,7 @@ export function TemplateBrowser({ templates }: { templates: PromptTemplate[] }) 
               aria-pressed={category === c}
               onClick={() => setCategory(c)}
               className={cn(
-                'focus-visible:ring-ring rounded-full border px-3 py-1 text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none',
+                'focus-visible:ring-ring min-h-11 border px-3 py-1 text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none',
                 category === c
                   ? 'border-primary bg-value text-value-foreground'
                   : 'text-muted-foreground hover:text-foreground',
@@ -72,7 +71,7 @@ export function TemplateBrowser({ templates }: { templates: PromptTemplate[] }) 
       </p>
 
       {visible.length === 0 ? (
-        <p className="text-muted-foreground rounded-lg border border-dashed p-8 text-center text-sm">
+        <p className="text-muted-foreground border border-dashed p-8 text-center text-sm">
           No templates match.{' '}
           <Link href="/builder?template=blank" className="text-foreground underline underline-offset-4">
             Start from a blank one
@@ -80,33 +79,28 @@ export function TemplateBrowser({ templates }: { templates: PromptTemplate[] }) 
           .
         </p>
       ) : (
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {visible.map((t) => {
-            const required = t.variables.filter((v) => v.required).length;
-            return (
-              <li key={t.id}>
-                <Link
-                  href={`/builder?template=${t.id}`}
-                  className="group bg-card hover:border-primary/60 focus-visible:ring-ring flex h-full flex-col rounded-xl border p-5 transition-colors focus-visible:ring-2 focus-visible:outline-none"
-                >
-                  <div className="mb-3 flex items-center justify-between gap-2">
-                    <Badge>{CATEGORY_META[t.category].label}</Badge>
-                    <ArrowRight
-                      className="text-muted-foreground group-hover:text-foreground size-4 transition-transform group-hover:translate-x-0.5"
-                      aria-hidden
-                    />
-                  </div>
-                  <h2 className="font-semibold">{t.name}</h2>
-                  <p className="text-muted-foreground mt-1 flex-1 text-sm">{t.description}</p>
-                  <p className="text-muted-foreground mt-4 text-xs">
-                    {t.variables.length} fields{required > 0 && ` · ${required} required`}
-                  </p>
-                  <span className="mt-3 text-sm font-medium underline underline-offset-4">Use this template</span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+        <div className="template-ledger template-ledger-list">
+          <ul>
+            {visible.map((t) => {
+              const required = t.variables.filter((v) => v.required).length;
+              return (
+                <li key={t.id}>
+                  <Link href={`/builder?template=${t.id}`}>
+                    <strong>{t.name}</strong>
+                    <div>
+                      <span>{t.description}</span>
+                      <span>
+                        {CATEGORY_META[t.category].label} · {t.variables.length} fields
+                        {required > 0 && ` · ${required} required`}
+                      </span>
+                      <span className="template-use">Use this template</span>
+                    </div>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       )}
     </div>
   );

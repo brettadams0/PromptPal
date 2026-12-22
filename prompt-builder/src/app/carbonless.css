@@ -218,6 +218,26 @@ details[open] > .sheet-heading {
   color: var(--muted-foreground);
 }
 
+.template-ledger li a div span {
+  display: block;
+}
+
+.template-ledger li a div span + span {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+}
+
+.template-ledger li a .template-use {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.template-ledger-list {
+  margin-block: 0;
+}
+
 .template-ledger a,
 .ba-next a {
   color: var(--primary);

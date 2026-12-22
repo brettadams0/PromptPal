@@ -30,7 +30,7 @@ function Rendered({ segments, labels }: { segments: Segment[]; labels: ReadonlyM
           return (
             <span
               key={i}
-              className="bg-hole text-hole-foreground rounded px-1 font-sans text-xs font-medium"
+              className="bg-hole text-hole-foreground px-1 font-sans text-xs font-medium"
               title="Empty field"
             >
               {labels.get(segment.name) ?? segment.name}

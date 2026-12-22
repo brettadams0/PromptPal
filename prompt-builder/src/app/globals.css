@@ -88,6 +88,16 @@ html:root {
   --color-hole-foreground: var(--hole-foreground);
   --color-code: var(--code);
 
+  /* Carbonless forms have square corners everywhere; one token set, no per-component overrides. */
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  --radius-3xl: 0;
+  --radius-full: 0;
+
   --font-sans: var(--ba-sans);
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
 }

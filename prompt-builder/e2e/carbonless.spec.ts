@@ -25,7 +25,7 @@ test('both sheets match the compiler as fields change', async ({ page }) => {
     await expect
       .poll(() => api.textContent())
       .toBe(exportPrompt('json', { system: system.text, prompt: prompt.text, model: DEFAULT_MODEL }));
-    if (values.focus === '') await expect(output).not.toContainText('Prioritise');
+    if (values.focus === '') await expect(output).not.toContainText('Prioritize');
   }
 });
 

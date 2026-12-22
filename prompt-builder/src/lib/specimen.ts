@@ -9,7 +9,7 @@ export const DEMO = {
 <document>
 {{document}}
 </document>
-{{#if focus}}Prioritise anything about {{focus}}.
+{{#if focus}}Prioritize anything about {{focus}}.
 {{/if}}Start with a one-line takeaway.`,
   variables: [
     { name: 'audience' as const, label: 'Audience', type: 'text', required: true },
