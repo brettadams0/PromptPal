@@ -1,9 +1,7 @@
 'use client';
 
-import { Github } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Button } from '@/components/ui/button';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
 import { SITE } from '@/lib/site';
 import { cn } from '@/lib/utils';
@@ -19,8 +17,8 @@ export function Header() {
   const pathname = usePathname();
 
   return (
-    <header className="bg-background/80 supports-[backdrop-filter]:bg-background/70 sticky top-0 z-40 border-b backdrop-blur">
-      <div className="container-page flex h-14 items-center gap-2 sm:gap-6">
+    <header className="border-b">
+      <div className="carbonless-page app-navigation">
         <Link
           href="/"
           className="focus-visible:ring-ring flex items-center gap-2 rounded-md font-semibold focus-visible:ring-2 focus-visible:outline-none"
@@ -47,11 +45,6 @@ export function Header() {
           })}
         </nav>
         <div className="ml-auto flex items-center gap-1">
-          <Button variant="ghost" size="icon" asChild>
-            <a href={SITE.repo} target="_blank" rel="noreferrer" aria-label="Source code on GitHub">
-              <Github />
-            </a>
-          </Button>
           <ThemeToggle />
         </div>
       </div>

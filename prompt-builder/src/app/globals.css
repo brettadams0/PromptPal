@@ -1,74 +1,61 @@
 @import 'tailwindcss';
 
-/* The theme toggles a `.dark` class on <html> (see theme-provider.tsx). */
-@custom-variant dark (&:where(.dark, .dark *));
-
-/*
- * Semantic tokens. Components only ever use these names, so the two palettes
- * below are the whole theme. Text pairs are chosen for WCAG AA contrast:
- * muted-foreground on muted, primary-foreground on primary, and the status
- * colours on the background all clear 4.5:1 in both themes.
- */
-:root {
-  --background: #ffffff;
-  --foreground: #0a0a0b;
-  --card: #ffffff;
-  --card-foreground: #0a0a0b;
-  --popover: #ffffff;
-  --popover-foreground: #0a0a0b;
-  --muted: #f4f4f5;
-  --muted-foreground: #5f5f68;
-  --secondary: #f4f4f5;
-  --secondary-foreground: #18181b;
-  --accent: #f1f1f3;
-  --accent-foreground: #18181b;
-  --border: #e4e4e7;
-  --input: #d4d4d8;
-  --ring: #2563eb;
-  --primary: #2563eb;
-  --primary-foreground: #ffffff;
-  --destructive: #dc2626;
-  --destructive-foreground: #ffffff;
-  --danger: #b91c1c;
-  --warning: #a16207;
-  --success: #15803d;
-  --info: #1d4ed8;
-  --value: rgb(37 99 235 / 0.1);
-  --value-foreground: #1e40af;
-  --hole: rgb(202 138 4 / 0.14);
-  --hole-foreground: #854d0e;
-  --code: #f7f7f8;
+html:root {
+  color-scheme: light dark;
+  --background: light-dark(#d3e4f1, #0e1a28);
+  --foreground: light-dark(#14263a, #e4eef7);
+  --card: light-dark(#ffffff, #1a2a3b);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --muted: light-dark(#e5eff7, #223549);
+  --muted-foreground: light-dark(#42566b, #a5b8ca);
+  --secondary: var(--muted);
+  --secondary-foreground: var(--foreground);
+  --accent: light-dark(#c6d9ea, #30485e);
+  --accent-foreground: var(--foreground);
+  --border: light-dark(#66798d, #6a7f94);
+  --input: var(--border);
+  --ring: var(--foreground);
+  --primary: light-dark(#1b4b8f, #9cc4ff);
+  --primary-foreground: light-dark(#ffffff, #0e1a28);
+  --destructive: light-dark(#a61c16, #ff9a8f);
+  --destructive-foreground: var(--primary-foreground);
+  --danger: var(--destructive);
+  --warning: light-dark(#71430b, #ffe083);
+  --success: light-dark(#14603e, #8de4b4);
+  --info: var(--primary);
+  --value: light-dark(#1b4b8f1a, #9cc4ff29);
+  --value-foreground: var(--primary);
+  --hole: light-dark(#ac730024, #ffe08324);
+  --hole-foreground: var(--warning);
+  --code: var(--muted);
+  --canary: light-dark(#fff1a8, #3a3410);
+  --canary-ink: light-dark(#14263a, #fff1a8);
+  --pink: light-dark(#fbd3dc, #40202a);
+  --pink-ink: light-dark(#14263a, #fbd3dc);
+  --ba-bg: var(--background);
+  --ba-surface: var(--card);
+  --ba-text: var(--foreground);
+  --ba-muted: var(--muted-foreground);
+  --ba-line: var(--border);
+  --ba-hair: var(--border);
+  --ba-link: var(--primary);
+  --ba-on-link: var(--primary-foreground);
+  --ba-focus: var(--foreground);
+  --ba-error: var(--danger);
+  --ba-display: 'Courier Prime', 'Courier New', monospace;
+  --ba-bar-bg: var(--background);
+  --ba-bar-fg: var(--foreground);
+  --ba-bar-rule: var(--border);
 }
 
-.dark {
-  --background: #09090b;
-  --foreground: #fafafa;
-  --card: #111113;
-  --card-foreground: #fafafa;
-  --popover: #111113;
-  --popover-foreground: #fafafa;
-  --muted: #1c1c1f;
-  --muted-foreground: #a1a1aa;
-  --secondary: #1c1c1f;
-  --secondary-foreground: #fafafa;
-  --accent: #232327;
-  --accent-foreground: #fafafa;
-  --border: #27272a;
-  --input: #3f3f46;
-  --ring: #60a5fa;
-  --primary: #60a5fa;
-  --primary-foreground: #09090b;
-  --destructive: #ef4444;
-  --destructive-foreground: #09090b;
-  --danger: #f87171;
-  --warning: #facc15;
-  --success: #4ade80;
-  --info: #93c5fd;
-  --value: rgb(96 165 250 / 0.16);
-  --value-foreground: #bfdbfe;
-  --hole: rgb(250 204 21 / 0.14);
-  --hole-foreground: #fde68a;
-  --code: #0c0c0e;
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -101,7 +88,7 @@
   --color-hole-foreground: var(--hole-foreground);
   --color-code: var(--code);
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--ba-sans);
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
@@ -112,16 +99,9 @@
     border-color: var(--color-border);
   }
 
-  html {
-    color-scheme: light;
-  }
-  html.dark {
-    color-scheme: dark;
-  }
-
   body {
     @apply bg-background text-foreground antialiased;
-    font-feature-settings: 'cv11', 'ss01';
+    line-height: 1.55;
   }
 
   ::selection {
@@ -132,8 +112,8 @@
     *,
     ::after,
     ::before {
-      animation-duration: 0.01ms !important;
-      transition-duration: 0.01ms !important;
+      animation: none !important;
+      transition: none !important;
     }
   }
 }

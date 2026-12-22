@@ -145,7 +145,7 @@ function Export({ compiled }: { compiled: CompiledPrompt }) {
   const output = exportPrompt(format, { system: compiled.system.text, prompt: compiled.prompt.text, model });
 
   return (
-    <div className="grid gap-3 p-4">
+    <div className={cn('grid gap-3 p-4', API_FORMATS.has(format) && 'sheet-api')}>
       <div className="flex flex-wrap items-center gap-2">
         <div role="group" aria-label="Export format" className="flex flex-wrap gap-1">
           {EXPORT_FORMATS.map((f) => (
@@ -210,8 +210,8 @@ export function OutputPanel({ compiled, onSelectDiagnostic }: OutputPanelProps) 
 
   return (
     <div className="grid gap-4">
-      <Tabs defaultValue="preview" className="bg-card rounded-xl border">
-        <div className="flex items-center justify-between gap-2 border-b px-4 py-2">
+      <Tabs defaultValue="preview" className="sheet-output builder-copy min-w-0 border">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2">
           <TabsList>
             <TabsTrigger value="preview">Preview</TabsTrigger>
             <TabsTrigger value="export">Export</TabsTrigger>

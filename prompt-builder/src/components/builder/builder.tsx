@@ -204,8 +204,8 @@ export function Builder() {
         </div>
       </div>
 
-      <div className="grid items-start gap-6 lg:grid-cols-2">
-        <Tabs value={tab} onValueChange={(v) => setTab(v as Tab)} className="bg-card rounded-xl border">
+      <div className="builder-sheets grid items-start gap-6 lg:grid-cols-2">
+        <Tabs value={tab} onValueChange={(v) => setTab(v as Tab)} className="sheet-template min-w-0 border">
           <div className="flex items-center justify-between gap-2 border-b px-4 py-2">
             <TabsList aria-label="Edit mode">
               <TabsTrigger value="fill">Fill in</TabsTrigger>
@@ -246,7 +246,7 @@ export function Builder() {
           </TabsContent>
         </Tabs>
 
-        <div className="lg:sticky lg:top-20">
+        <div className="min-w-0 lg:sticky lg:top-6">
           <OutputPanel compiled={compiled} onSelectDiagnostic={onSelectDiagnostic} />
         </div>
       </div>

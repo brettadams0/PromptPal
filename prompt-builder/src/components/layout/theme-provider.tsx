@@ -6,13 +6,6 @@ export type Theme = 'light' | 'dark' | 'system';
 
 const STORAGE_KEY = 'promptpal-theme';
 
-/**
- * Runs before first paint (inlined in <head> by the root layout), so a dark
- * system theme never flashes white while React hydrates. Kept as a string
- * because it must execute before any bundle has loaded.
- */
-export const themeScript = `(function(){try{var t=localStorage.getItem('${STORAGE_KEY}');var d=t==='dark'||((t!=='light')&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',d);}catch(e){}})();`;
-
 interface ThemeContextValue {
   theme: Theme;
   setTheme: (theme: Theme) => void;
@@ -44,8 +37,8 @@ function subscribe(listener: () => void) {
 }
 
 function apply(theme: Theme) {
-  const dark = theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-  document.documentElement.classList.toggle('dark', dark);
+  if (theme === 'system') delete document.documentElement.dataset.theme;
+  else document.documentElement.dataset.theme = theme;
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
@@ -53,11 +46,6 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     apply(theme);
-    if (theme !== 'system') return;
-    const query = window.matchMedia('(prefers-color-scheme: dark)');
-    const onChange = () => apply('system');
-    query.addEventListener('change', onChange);
-    return () => query.removeEventListener('change', onChange);
   }, [theme]);
 
   const setTheme = useCallback((next: Theme) => {
