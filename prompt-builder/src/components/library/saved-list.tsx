@@ -57,10 +57,10 @@ export function SavedList() {
     <div className="grid gap-6">
       <div className="flex flex-wrap items-center gap-2">
         <Button variant="outline" size="sm" onClick={exportAll} disabled={library.length === 0}>
-          <Download aria-hidden /> Export JSON
+          <Download aria-hidden /> Export library
         </Button>
         <Button variant="outline" size="sm" onClick={() => fileInput.current?.click()}>
-          <Upload aria-hidden /> Import JSON
+          <Upload aria-hidden /> Import library
         </Button>
         <input
           ref={fileInput}
@@ -89,7 +89,7 @@ export function SavedList() {
           <p className="text-muted-foreground mt-1 text-sm">
             Save a prompt from the builder and it shows up here. It stays in this browser only.
           </p>
-          <Button asChild className="mt-4">
+          <Button asChild className="mt-4 min-h-11">
             <Link href="/templates">Pick a template</Link>
           </Button>
         </div>
@@ -107,7 +107,7 @@ export function SavedList() {
               <div className="flex gap-2">
                 <Button variant="outline" size="sm" asChild>
                   <Link href={`/builder?saved=${entry.id}`}>
-                    <FolderOpen aria-hidden /> Open
+                    <FolderOpen aria-hidden /> Open prompt
                   </Link>
                 </Button>
                 <Button

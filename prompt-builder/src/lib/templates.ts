@@ -182,7 +182,7 @@ Return a single runnable test file, followed by a short list of any behaviour yo
 
 Length: {{length}}.
 {{#if focus}}
-Prioritise anything about {{focus}}.
+Prioritize anything about {{focus}}.
 {{/if}}
 {{#if include_quotes}}
 Support each key point with a short direct quote from the document, in quotation marks.
