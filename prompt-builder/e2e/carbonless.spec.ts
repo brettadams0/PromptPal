@@ -5,27 +5,29 @@ import { DEMO } from '../src/lib/specimen';
 
 const FIXTURES = [
   DEMO.values,
-  { audience: 'developers', document: 'First line\nSecond line', focus: '' },
-  { audience: 'reviewers', document: 'Quotes " and backslash \\', focus: 'the API' },
-  { audience: 'on call', document: '<script>text</script> 🚦', focus: '   ' },
-  { audience: '', document: '', focus: '' },
+  { recipient: 'Sam', purpose: 'say thanks', tone: 'warm', details: 'First line\nSecond line' },
+  { recipient: 'reviewers', purpose: 'Quotes " and backslash \\', tone: 'formal', details: '' },
+  { recipient: 'on call', purpose: '<script>text</script> 🚦', tone: 'direct', details: '   ' },
+  { recipient: '', purpose: '', tone: '', details: '' },
 ];
 
 test('both sheets match the compiler as fields change', async ({ page }) => {
   await page.goto('/');
   const output = page.locator('[data-sheet-output]');
   const api = page.locator('.sheet-api-desktop [data-sheet-api]');
-  await expect(page.getByText(/still contains .*insert timeline/)).toBeVisible();
+  await expect(page.locator('.sheet-checks')).toBeEmpty();
+  await expect(output).not.toContainText('[insert');
   for (const values of FIXTURES) {
-    await page.getByLabel('Audience').fill(values.audience);
-    await page.getByLabel('Document').fill(values.document);
-    await page.getByLabel('Focus (optional)').fill(values.focus);
+    await page.getByLabel('Recipient').fill(values.recipient);
+    await page.getByLabel('Purpose').fill(values.purpose);
+    await page.getByLabel('Tone').fill(values.tone);
+    await page.getByLabel('Details (optional)').fill(values.details);
     const { prompt, system } = compile({ ...DEMO, values });
     await expect.poll(() => output.textContent()).toBe(prompt.text);
     await expect
       .poll(() => api.textContent())
       .toBe(exportPrompt('json', { system: system.text, prompt: prompt.text, model: DEFAULT_MODEL }));
-    if (values.focus === '') await expect(output).not.toContainText('Prioritize');
+    if (values.details.trim() === '') await expect(output).not.toContainText('Include:');
   }
 });
 
@@ -37,12 +39,12 @@ test('keyboard input updates the specimen and the mobile API sheet opens by touc
   await page.keyboard.press('Enter');
   await expect(page.locator('main')).toBeFocused();
   await page.keyboard.press('Tab');
-  await expect(page.getByLabel('Audience')).toBeFocused();
+  await expect(page.getByLabel('Recipient')).toBeFocused();
   await page.keyboard.press('Control+a');
-  await page.keyboard.type('the incident lead');
-  await expect(page.locator('[data-sheet-output] u').first()).toHaveText('the incident lead');
+  await page.keyboard.type('Sam from Northgate');
+  await expect(page.locator('[data-sheet-output] u').first()).toHaveText('Sam from Northgate');
   await page.locator('.sheet-api-mobile summary').tap();
-  await expect(page.locator('.sheet-api-mobile [data-sheet-api] u').first()).toHaveText('the incident lead');
+  await expect(page.locator('.sheet-api-mobile [data-sheet-api] u').first()).toHaveText('Sam from Northgate');
   await context.close();
 });
 

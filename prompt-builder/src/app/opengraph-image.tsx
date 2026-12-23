@@ -35,8 +35,8 @@ export default function OpengraphImage() {
         color: '#14263A',
       }}
     >
-      <div style={{ display: 'flex', fontSize: 64, fontWeight: 700, marginBottom: 28 }}>PromptPal</div>
-      <div style={{ display: 'flex', alignItems: 'stretch' }}>
+      <div style={{ display: 'flex', flexShrink: 0, fontSize: 64, fontWeight: 700, marginBottom: 28 }}>PromptPal</div>
+      <div style={{ display: 'flex', alignItems: 'flex-start', height: 400, overflow: 'hidden' }}>
         {sheets.map(({ title, background, lines }, index) => (
           <div
             key={title}
