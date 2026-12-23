@@ -30,6 +30,7 @@ export function Triplicate() {
         <h2 id="sheet-template-heading" className="sheet-heading">
           1 Template
         </h2>
+        <p className="sheet-caption">Edit any field.</p>
         <div className="sheet-fields">
           {DEMO.variables.map((field) => {
             const { name } = field;
@@ -53,6 +54,7 @@ export function Triplicate() {
         <h2 id="sheet-output-heading" className="sheet-heading">
           2 Output
         </h2>
+        <p className="sheet-caption">The finished prompt, with your values underlined.</p>
         <pre className="sheet-code" data-sheet-output>
           {prompt.segments.map((segment, index) =>
             segment.kind === 'value' ? <u key={index}>{segment.text}</u> : segment.text,
@@ -71,6 +73,7 @@ export function Triplicate() {
         <h2 id="sheet-api-heading" className="sheet-heading">
           3 API call
         </h2>
+        <p className="sheet-caption">The same prompt as a Claude API request.</p>
         {request}
       </section>
       <details className="carbon-sheet sheet-api sheet-api-mobile">

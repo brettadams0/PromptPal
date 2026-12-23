@@ -1,24 +1,26 @@
 import type { PromptDocument } from './schema';
 
+/** The home page's example: a reusable email prompt with invented, believable details. */
 export const DEMO = {
-  name: 'Demo',
-  category: 'writing',
+  name: 'Email',
+  category: 'business',
   system: '',
-  prompt: `Summarize this for {{audience}}.
+  prompt: `Write an email to {{recipient}}.
 
-<document>
-{{document}}
-</document>
-{{#if focus}}Prioritize anything about {{focus}}.
-{{/if}}Start with a one-line takeaway.`,
+Purpose: {{purpose}}
+{{#if details}}Include: {{details}}
+{{/if}}Tone: {{tone}}.
+Keep it under 120 words, put the ask in the first two sentences, and end with one specific next step. Include a subject line.`,
   variables: [
-    { name: 'audience' as const, label: 'Audience', type: 'text', required: true },
-    { name: 'document' as const, label: 'Document', type: 'textarea', required: true },
-    { name: 'focus' as const, label: 'Focus (optional)', type: 'text' },
+    { name: 'recipient' as const, label: 'Recipient', type: 'text', required: true },
+    { name: 'purpose' as const, label: 'Purpose', type: 'text', required: true },
+    { name: 'tone' as const, label: 'Tone', type: 'text', required: true },
+    { name: 'details' as const, label: 'Details (optional)', type: 'textarea' },
   ],
   values: {
-    audience: 'the on-call engineer',
-    document: 'Postmortem: [insert timeline]…',
-    focus: 'incident timing',
+    recipient: 'Priya at Northgate Print',
+    purpose: 'ask whether the event posters can ship a day early',
+    tone: 'friendly and brief',
+    details: 'The launch event is this Friday.',
   },
 } satisfies PromptDocument;

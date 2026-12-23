@@ -107,6 +107,13 @@ main h1 {
   text-transform: uppercase;
 }
 
+.sheet-caption {
+  margin: 0;
+  padding: 0.5rem 1.5rem 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
 summary.sheet-heading {
   cursor: pointer;
   border-bottom: 0;
@@ -335,6 +342,7 @@ details[open] > .sheet-heading {
 
   .sheet-heading,
   .sheet-fields,
+  .sheet-caption,
   .sheet-code,
   .sheet-checks:not(:empty) {
     padding-inline: 1rem;
