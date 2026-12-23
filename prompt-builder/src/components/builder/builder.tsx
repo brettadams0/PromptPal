@@ -162,7 +162,7 @@ export function Builder() {
             id="prompt-name"
             value={doc.name}
             onChange={(e) => dispatch({ type: 'rename', name: e.target.value })}
-            className="focus-visible:ring-ring w-full truncate rounded-md bg-transparent text-2xl font-semibold tracking-tight outline-none focus-visible:ring-2"
+            className="focus-visible:ring-ring w-full truncate bg-transparent text-2xl font-semibold tracking-tight outline-none focus-visible:ring-2 max-sm:min-h-11 pointer-coarse:min-h-11"
           />
           <div className="text-muted-foreground mt-1 flex flex-wrap items-center gap-2 text-sm">
             <Badge>{CATEGORY_META[doc.category].label}</Badge>
@@ -197,15 +197,21 @@ export function Builder() {
             <Link2 aria-hidden />{' '}
             {linkState === 'copied' ? 'Link copied' : linkState === 'failed' ? 'Copy failed' : 'Share link'}
           </Button>
-          <Button size="sm" onClick={onSave} disabled={state.savedId !== null && !dirty} title="Save (Ctrl/⌘ S)">
+          <Button
+            size="sm"
+            className="min-h-11"
+            onClick={onSave}
+            disabled={state.savedId !== null && !dirty}
+            title="Save (Ctrl/⌘ S)"
+          >
             {state.savedId !== null && !dirty ? <BookmarkCheck aria-hidden /> : <BookmarkPlus aria-hidden />}
-            {state.savedId !== null && !dirty ? 'Saved' : 'Save'}
+            {state.savedId !== null && !dirty ? 'Saved' : 'Save prompt'}
           </Button>
         </div>
       </div>
 
-      <div className="grid items-start gap-6 lg:grid-cols-2">
-        <Tabs value={tab} onValueChange={(v) => setTab(v as Tab)} className="bg-card rounded-xl border">
+      <div className="builder-sheets grid items-start gap-6 lg:grid-cols-2">
+        <Tabs value={tab} onValueChange={(v) => setTab(v as Tab)} className="sheet-template min-w-0 border">
           <div className="flex items-center justify-between gap-2 border-b px-4 py-2">
             <TabsList aria-label="Edit mode">
               <TabsTrigger value="fill">Fill in</TabsTrigger>
@@ -218,9 +224,7 @@ export function Builder() {
           <TabsContent value="fill" className="p-4">
             {example && (
               <div className="bg-muted/50 mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border px-3 py-2 text-sm">
-                <span className="text-muted-foreground">
-                  Fill in the fields and the prompt on the right updates as you type.
-                </span>
+                <span className="text-muted-foreground">Fill in the fields and the prompt updates as you type.</span>
                 <Button variant="outline" size="sm" onClick={() => dispatch({ type: 'fill-example', values: example })}>
                   <Sparkles aria-hidden /> Try an example
                 </Button>
@@ -246,7 +250,7 @@ export function Builder() {
           </TabsContent>
         </Tabs>
 
-        <div className="lg:sticky lg:top-20">
+        <div className="min-w-0 lg:sticky lg:top-6">
           <OutputPanel compiled={compiled} onSelectDiagnostic={onSelectDiagnostic} />
         </div>
       </div>

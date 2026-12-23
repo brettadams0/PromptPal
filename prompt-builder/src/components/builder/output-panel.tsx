@@ -30,7 +30,7 @@ function Rendered({ segments, labels }: { segments: Segment[]; labels: ReadonlyM
           return (
             <span
               key={i}
-              className="bg-hole text-hole-foreground rounded px-1 font-sans text-xs font-medium"
+              className="bg-hole text-hole-foreground px-1 font-sans text-xs font-medium"
               title="Empty field"
             >
               {labels.get(segment.name) ?? segment.name}
@@ -115,7 +115,7 @@ function Diagnostics({ diagnostics, onSelect }: { diagnostics: Diagnostic[]; onS
               <button
                 type="button"
                 onClick={() => onSelect(d)}
-                className="hover:bg-accent focus-visible:ring-ring flex w-full items-start gap-2 rounded-md px-2 py-1.5 text-left text-sm focus-visible:ring-2 focus-visible:outline-none"
+                className="hover:bg-accent focus-visible:ring-ring flex w-full items-start gap-2 px-2 py-1.5 text-left text-sm focus-visible:ring-2 focus-visible:outline-none max-sm:min-h-11 pointer-coarse:min-h-11"
               >
                 {body}
               </button>
@@ -145,7 +145,7 @@ function Export({ compiled }: { compiled: CompiledPrompt }) {
   const output = exportPrompt(format, { system: compiled.system.text, prompt: compiled.prompt.text, model });
 
   return (
-    <div className="grid gap-3 p-4">
+    <div className={cn('grid gap-3 p-4', API_FORMATS.has(format) && 'sheet-api')}>
       <div className="flex flex-wrap items-center gap-2">
         <div role="group" aria-label="Export format" className="flex flex-wrap gap-1">
           {EXPORT_FORMATS.map((f) => (
@@ -155,7 +155,7 @@ function Export({ compiled }: { compiled: CompiledPrompt }) {
               aria-pressed={format === f}
               onClick={() => setFormat(f)}
               className={cn(
-                'focus-visible:ring-ring rounded-md border px-2.5 py-1 text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none',
+                'focus-visible:ring-ring border px-2.5 py-1 text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none max-sm:min-h-11 pointer-coarse:min-h-11',
                 format === f
                   ? 'border-primary bg-value text-value-foreground'
                   : 'text-muted-foreground hover:text-foreground',
@@ -179,7 +179,7 @@ function Export({ compiled }: { compiled: CompiledPrompt }) {
             </SelectContent>
           </Select>
         )}
-        <CopyButton text={output} className="ml-auto" />
+        <CopyButton text={output} label={API_FORMATS.has(format) ? 'Copy API call' : 'Copy'} className="ml-auto" />
       </div>
       <pre
         className="bg-code max-h-[28rem] overflow-auto rounded-md border p-3 font-mono text-xs leading-relaxed"
@@ -210,8 +210,8 @@ export function OutputPanel({ compiled, onSelectDiagnostic }: OutputPanelProps) 
 
   return (
     <div className="grid gap-4">
-      <Tabs defaultValue="preview" className="bg-card rounded-xl border">
-        <div className="flex items-center justify-between gap-2 border-b px-4 py-2">
+      <Tabs defaultValue="preview" className="sheet-output builder-copy min-w-0 border">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2">
           <TabsList>
             <TabsTrigger value="preview">Preview</TabsTrigger>
             <TabsTrigger value="export">Export</TabsTrigger>
@@ -219,6 +219,7 @@ export function OutputPanel({ compiled, onSelectDiagnostic }: OutputPanelProps) 
           <CopyButton
             text={[compiled.system.text, compiled.prompt.text].filter(Boolean).join('\n\n')}
             label="Copy prompt"
+            className="min-h-11"
           />
         </div>
         <TabsContent value="preview">

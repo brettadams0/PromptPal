@@ -1,7 +1,14 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const PAGES = ['/', '/builder?template=code-review', '/templates', '/library'];
+const PAGES = [
+  '/',
+  '/builder?template=code-review',
+  '/builder?template=brainstorm',
+  '/builder?template=professional-email',
+  '/templates',
+  '/library',
+];
 
 for (const colorScheme of ['light', 'dark'] as const) {
   test.describe(`${colorScheme} theme`, () => {
@@ -27,6 +34,15 @@ test('the mobile header has a named, keyboard-accessible home link', async ({ pa
   const home = page.getByRole('banner').getByRole('link', { name: 'PromptPal', exact: true });
   await expect(home).toHaveAttribute('href', '/');
   await page.getByRole('link', { name: 'Skip to content' }).focus();
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: 'Brett Adams', exact: true })).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.locator('.ba-more summary')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: 'Source', exact: true })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.ba-more summary')).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(home).toBeFocused();
   await page.keyboard.press('Enter');

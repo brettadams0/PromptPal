@@ -98,7 +98,7 @@ export const TemplateEditor = forwardRef<TemplateEditorHandle, TemplateEditorPro
           onChange={(e) => onSource('prompt', e.target.value)}
         />
         <details className="group bg-muted/40 rounded-md border px-3 py-2 text-sm">
-          <summary className="text-muted-foreground group-open:text-foreground cursor-pointer font-medium select-none">
+          <summary className="text-muted-foreground group-open:text-foreground flex cursor-pointer items-center font-medium select-none max-sm:min-h-11 pointer-coarse:min-h-11">
             Template syntax
           </summary>
           <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-xs">
@@ -189,7 +189,7 @@ export const TemplateEditor = forwardRef<TemplateEditorHandle, TemplateEditorPro
                   />
                 </div>
               )}
-              <label className="flex items-center gap-2 text-sm">
+              <label className="flex items-center gap-2 text-sm max-sm:min-h-11 pointer-coarse:min-h-11">
                 <Checkbox
                   checked={variable.required === true}
                   onChange={(e) => update(variable, { required: e.target.checked })}

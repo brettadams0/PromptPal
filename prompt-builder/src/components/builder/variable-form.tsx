@@ -33,21 +33,16 @@ function Field({ variable, value, invalid, onChange }: FieldProps) {
 
   if (variable.type === 'boolean') {
     return (
-      <div className="flex items-start gap-3">
-        <Checkbox
-          {...common}
-          className="mt-0.5"
-          checked={value === true}
-          onChange={(e) => onChange(e.target.checked)}
-        />
-        <div className="grid gap-1">
-          <Label htmlFor={id}>{variable.label}</Label>
-          {variable.description && (
-            <p id={helpId} className="text-muted-foreground text-xs">
-              {variable.description}
-            </p>
-          )}
-        </div>
+      <div className="grid gap-1">
+        <Label className="flex items-center gap-3 max-sm:min-h-11 pointer-coarse:min-h-11">
+          <Checkbox {...common} checked={value === true} onChange={(e) => onChange(e.target.checked)} />
+          {variable.label}
+        </Label>
+        {variable.description && (
+          <p id={helpId} className="text-muted-foreground text-xs">
+            {variable.description}
+          </p>
+        )}
       </div>
     );
   }
@@ -86,7 +81,7 @@ function Field({ variable, value, invalid, onChange }: FieldProps) {
       const n = typeof value === 'number' ? value : undefined;
       const bounded = variable.min !== undefined && variable.max !== undefined;
       control = (
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 max-sm:gap-6 pointer-coarse:gap-6">
           {bounded && (
             <Slider
               aria-label={variable.label}
