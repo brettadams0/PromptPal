@@ -51,7 +51,7 @@ export function JsonLd({ page, app = false, site = false }: { page: Page; app?: 
         <script
           key={String(node['@type'])}
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(node).replace(/</g, '\\u003c') }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(node) }}
         />
       ))}
     </>
