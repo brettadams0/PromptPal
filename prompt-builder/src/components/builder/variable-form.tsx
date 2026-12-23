@@ -81,7 +81,7 @@ function Field({ variable, value, invalid, onChange }: FieldProps) {
       const n = typeof value === 'number' ? value : undefined;
       const bounded = variable.min !== undefined && variable.max !== undefined;
       control = (
-        <div className="flex items-center gap-3 max-sm:gap-6 pointer-coarse:gap-6">
+        <div className="flex items-center gap-6">
           {bounded && (
             <Slider
               aria-label={variable.label}

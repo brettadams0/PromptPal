@@ -37,6 +37,11 @@ const WEBSITE = () => ({
   author: PERSON,
 });
 
+/** Serialises a node for an inline script; `<` is escaped so no value can close the tag. */
+export function serializeJsonLd(node: unknown): string {
+  return JSON.stringify(node).replace(/</g, '\\u003c');
+}
+
 /** Static, user-input-free structured data; `<` is escaped so the payload can't close the script tag. */
 export function JsonLd({ page, app = false, site = false }: { page: Page; app?: boolean; site?: boolean }) {
   const nodes = site ? [WEBSITE(), schema(page, app)] : [schema(page, app)];
@@ -46,7 +51,7 @@ export function JsonLd({ page, app = false, site = false }: { page: Page; app?: 
         <script
           key={String(node['@type'])}
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(node).replace(/</g, '\u003c') }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(node).replace(/</g, '\\u003c') }}
         />
       ))}
     </>
