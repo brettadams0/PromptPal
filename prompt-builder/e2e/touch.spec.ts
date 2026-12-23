@@ -187,6 +187,19 @@ for (const width of [390, 320]) {
       expect(await undersized(page)).toEqual([]);
     });
 
+    test('library has no horizontal scroll with a long unbroken title', async ({ page }) => {
+      const long = JSON.parse(SAVED);
+      long[0].doc.name = 'x'.repeat(200);
+      await page.goto('/library');
+      await page.evaluate((v) => localStorage.setItem('promptpal:saved:v1', v), JSON.stringify(long));
+      await page.reload();
+      await expect(page.getByRole('button', { name: /^Delete x+/ })).toBeVisible();
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(overflow).toBeLessThanOrEqual(0);
+    });
+
     test('templates and home', async ({ page }) => {
       for (const path of ['/templates', '/']) {
         await page.goto(path);

@@ -94,7 +94,7 @@ export function SavedList() {
           </Button>
         </div>
       ) : (
-        <ul className="bg-card divide-y rounded-xl border">
+        <ul className="bg-card min-w-0 divide-y rounded-xl border">
           {library.map((entry) => (
             <li key={entry.id} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
               <div className="min-w-0 flex-1">
